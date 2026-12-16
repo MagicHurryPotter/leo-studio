@@ -164,3 +164,24 @@ footer { display: flex; justify-content: space-between; padding-block: 25px; col
   42% { opacity: 1; }
   to { opacity: .75; transform: scaleX(1); }
 }
+
+.scroll-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #3549cc, #8298f3);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+.featured-film.is-playing::after { opacity: 0; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .discipline {
+    background: radial-gradient(circle at var(--light-x, 50%) var(--light-y, 50%), #e3eaff, transparent 115px), linear-gradient(155deg, #fff, #f8faff);
+    background-blend-mode: normal;
+  }
+  .discipline:not(:hover) { background: linear-gradient(155deg, #fff, #f8faff); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { display: none; }
+}

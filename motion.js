@@ -16,3 +16,31 @@ if (!reduceMotion.matches && 'IntersectionObserver' in window && 'animate' in El
     observer.observe(element);
   }
 }
+
+const progress = document.querySelector('.scroll-progress');
+const film = document.querySelector('.featured-film');
+let frame = 0;
+function updateProgress() {
+  frame = 0;
+  const distance = document.documentElement.scrollHeight - innerHeight;
+  const amount = distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
+  progress.style.setProperty('--progress', amount);
+}
+function queueProgress() {
+  if (!frame) frame = requestAnimationFrame(updateProgress);
+}
+addEventListener('scroll', queueProgress, { passive: true });
+addEventListener('resize', queueProgress);
+queueProgress();
+
+const precisePointer = matchMedia('(hover: hover) and (pointer: fine)');
+for (const panel of document.querySelectorAll('.discipline')) {
+  panel.addEventListener('pointermove', event => {
+    if (reduceMotion.matches || !precisePointer.matches) return;
+    const bounds = panel.getBoundingClientRect();
+    panel.style.setProperty('--light-x', (event.clientX - bounds.left) + 'px');
+    panel.style.setProperty('--light-y', (event.clientY - bounds.top) + 'px');
+  }, { passive: true });
+}
+film.querySelector('video').addEventListener('play', () => film.classList.add('is-playing'));
+film.querySelector('video').addEventListener('pause', () => film.classList.remove('is-playing'));
