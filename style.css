@@ -136,3 +136,31 @@ footer { display: flex; justify-content: space-between; padding-block: 25px; col
   .discipline { transition: border-color 240ms ease, box-shadow 240ms ease, translate 240ms ease; }
   .discipline:hover { translate: 0 -3px; border-color: #a3b1ef; box-shadow: 0 10px 24px #28356812; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy {
+    animation: studio-copy-in 740ms cubic-bezier(.18,.72,.26,1) 60ms both;
+  }
+  .featured-film {
+    animation: studio-film-in 1100ms cubic-bezier(.18,.76,.26,1) 100ms both;
+  }
+  .featured-film::after {
+    height: 2px;
+    inset-inline: 8%;
+    transform-origin: left;
+    animation: studio-light-in 1250ms cubic-bezier(.3,.75,.4,1) 240ms both;
+  }
+}
+@keyframes studio-copy-in {
+  from { opacity: .36; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes studio-film-in {
+  from { opacity: .6; clip-path: inset(0 9% 12% 9% round 15px); }
+  to { opacity: 1; clip-path: inset(0 round 15px); }
+}
+@keyframes studio-light-in {
+  from { opacity: 0; transform: scaleX(.04); }
+  42% { opacity: 1; }
+  to { opacity: .75; transform: scaleX(1); }
+}
