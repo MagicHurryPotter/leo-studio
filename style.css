@@ -88,7 +88,7 @@ h2 { font-size: clamp(22px, 2.65vw, 30px); line-height: 1.22; letter-spacing: -.
 .ai i { width: 7px; height: 7px; border-radius: 50%; }
 .ai i:nth-child(2) { width: 11px; height: 11px; }
 
-.work { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; column-gap: 22px; padding: 16px; margin-bottom: 42px; color: var(--ink); background: #f7f9fc; border: 1px solid var(--line); border-radius: 12px; }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); align-items: center; gap: 32px; padding: 16px 16px 16px 30px; margin-bottom: 52px; color: var(--ink); background: #f7f9fc; border: 1px solid var(--line); border-radius: 12px; }
 .work-copy .label { color: var(--accent); font-size: 12px; margin-bottom: 4px; }
 .work-copy > p { color: var(--muted); max-width: 45em; margin-top: 5px; font-size: 14px; }
 .about { background: #f5f7fd; border-block: 1px solid #e6eaf5; }
@@ -117,7 +117,7 @@ footer { display: flex; justify-content: space-between; padding-block: 25px; col
   .discipline { grid-template-columns: 39px minmax(0, 1fr); column-gap: 12px; row-gap: 0; }
   .discipline p { grid-column: 2; }
   .diagram { grid-row: span 2; }
-  .work { grid-template-columns: 72px minmax(0, 1fr); column-gap: 13px; padding: 12px; margin-bottom: 34px; }
+  .work { grid-template-columns: 1fr; gap: 16px; padding: 16px; margin-bottom: 34px; }
   .about-inner { padding-block: 27px; gap: 13px; }
 }
 
@@ -190,7 +190,7 @@ footer { display: flex; justify-content: space-between; padding-block: 25px; col
 .product-card > div { flex: 1 1 250px; }
 .product-card p { margin-top: 8px; color: var(--muted); }
 
-.work-copy { grid-column: 2; grid-row: 1; }
+
 .work-copy h2 { font-size: clamp(17px, 2.2vw, 22px); }
-.game-stage { grid-column: 1; grid-row: 1; overflow: hidden; border-radius: 9px; background: #09291f; }
-.game-stage img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.game-stage { display: grid; place-items: center; grid-template-rows: minmax(0, 1fr); overflow: hidden; aspect-ratio: 16 / 9; border-radius: 9px; background: radial-gradient(ellipse at center, #11452e, #062a1c 74%); }
+.game-stage img { display: block; width: auto; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
