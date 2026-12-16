@@ -6,7 +6,7 @@
   <meta name="description" content="LEO &amp; WONDER是一家非传统的创意公司。我们提供点子，用设计和开发把它做成不一样的用户体验。">
   <meta name="theme-color" content="#ffffff">
   <title>LEO &amp; WONDER · 努力创造不同</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
 </head>
 <body id="top">
   <header>
@@ -27,7 +27,16 @@
         <p>我们是一家非传统的创意公司。我们卖点子，也把天马行空的想法做成不一样的用户体验。</p>
         <a class="button" href="#practice">看看我们怎么做</a>
       </div>
-      <figure class="studio-visual"><img src="./next-block-cover.jpg" alt="长发的 Leo 坐在地上，用木积木搭建一座城堡" fetchpriority="high"></figure>
+      <figure class="featured-film" aria-labelledby="film-title">
+        <video controls playsinline preload="none" poster="./next-block-poster.jpg" aria-label="播放 NEXT BLOCK 品牌短片">
+          <source src="./next-block.mp4" type="video/mp4">
+          <a href="./next-block.mp4">打开短片</a>
+        </video>
+        <figcaption id="film-title">
+          <strong>NEXT BLOCK</strong>
+          <span>品牌短片 <span aria-hidden="true">·</span> 0:12</span>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="container practice" id="practice" aria-labelledby="practice-title">
@@ -50,15 +59,7 @@
       </figure>
     </section>
 
-    <section class="container brand-film" aria-labelledby="film-title">
-      <p class="label">品牌短片</p>
-      <h2 id="film-title">NEXT BLOCK</h2>
-      <p>长头发的 LEO 坐在地上搭积木。他把最后一块积木换了个方向，搭出一扇门。门一开，几块小积木长成了一座童话城堡。</p>
-      <video controls playsinline preload="metadata" poster="./next-block-cover.jpg" aria-label="播放品牌短片 NEXT BLOCK">
-        <source src="./next-block.mp4" type="video/mp4">
-        <a href="./next-block.mp4">打开短片</a>
-      </video>
-    </section>
+
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="container about-inner">
         <h2 id="about-title">关于 LEO &amp; WONDER</h2>
