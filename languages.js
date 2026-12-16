@@ -64,3 +64,29 @@ picker.addEventListener('change', () => {
   url.searchParams.set('lang', language);
   history.replaceState(null, '', url);
 });
+const editableFields = {
+  headline: '#headline',
+  intro: '.hero-copy p:not(.studio-name)',
+  practice: '#practice-title',
+  motto: '.motto',
+};
+
+fetch('./content.json', { cache: 'no-cache' })
+  .then(response => response.ok ? response.json() : null)
+  .then(content => {
+    if (!content) return;
+    for (const { element, values } of translated) {
+      const field = Object.keys(editableFields).find(key => document.querySelector(editableFields[key]) === element);
+      if (!field) continue;
+      for (const language of supported) {
+        if (typeof content[language]?.[field] === 'string') values[language] = content[language][field];
+      }
+    }
+    setLanguage(picker.value);
+    if (typeof content.email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(content.email)) {
+      const contact = document.querySelector('.contact a');
+      contact.href = 'mailto:' + content.email;
+      contact.textContent = content.email;
+    }
+  })
+  .catch(() => { /* Use the built-in copy when the content file is unavailable. */ });

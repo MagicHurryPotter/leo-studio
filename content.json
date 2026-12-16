@@ -1,0 +1,21 @@
+{
+  "email": "leiyu9178@gmail.com",
+  "zh-CN": {
+    "headline": "努力创造不同。",
+    "intro": "我们是一家非传统的创意公司。我们卖点子，也把天马行空的想法做成不一样的用户体验。",
+    "practice": "点子先行，开发打底",
+    "motto": "我们是不一样的创造者。"
+  },
+  "en": {
+    "headline": "Make something different.",
+    "intro": "We’re an unconventional creative studio. We sell ideas and turn wild thinking into experiences people can actually use and enjoy.",
+    "practice": "Ideas first. Development makes them real.",
+    "motto": "We’re a different kind of creator."
+  },
+  "ja": {
+    "headline": "ひと味違うものを、つくる。",
+    "intro": "私たちは、型にはまらないクリエイティブスタジオです。アイデアを提供し、自由な発想を、実際に使って楽しめる体験に変えます。",
+    "practice": "アイデアを、開発で形に。",
+    "motto": "私たちは、ひと味違うつくり手です。"
+  }
+}

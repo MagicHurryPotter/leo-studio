@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEO & WONDER 内容管理</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { max-width: 860px; margin: 32px auto; padding: 0 18px; font: 15px/1.6 system-ui, sans-serif; background: #f7f8fc; color: #1c2541; }
+    h1 { font-size: 27px; }
+    form { display: grid; gap: 16px; }
+    fieldset { background: #fff; border: 1px solid #dce2ef; border-radius: 9px; display: grid; gap: 9px; }
+    label { display: grid; gap: 4px; }
+    input, textarea, button { font: inherit; padding: 8px; border: 1px solid #c1cade; border-radius: 5px; }
+    textarea { width: 100%; resize: vertical; }
+    button { justify-self: start; color: white; background: #3446c7; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>LEO &amp; WONDER 内容管理</h1>
+  <p>编辑官网文案和联系邮箱。保存到本地后，提交并推送到 GitHub 的 main 分支即可发布。</p>
+  <form>
+    <label>联系邮箱 <input name="email" type="email" required></label>
+    <div id="languages"></div>
+    <button disabled>保存到本地</button>
+    <p id="status" role="status"></p>
+  </form>
+  <script>
+    const labels = { headline: '首屏标题', intro: '首屏介绍', practice: '开发方向标题', motto: '工作室座右铭' };
+    const languages = { 'zh-CN': '简体中文', en: 'English', ja: '日本語' };
+    const form = document.querySelector('form');
+    const status = document.querySelector('#status');
+    const button = form.querySelector('button');
+    async function load() {
+      const response = await fetch('/content');
+      if (!response.ok) throw new Error(await response.text());
+      const data = await response.json();
+      form.elements.email.value = data.email;
+      for (const [language, name] of Object.entries(languages)) {
+        const group = document.createElement('fieldset');
+        const title = document.createElement('legend');
+        title.textContent = name;
+        group.append(title);
+        for (const [field, label] of Object.entries(labels)) {
+          const row = document.createElement('label');
+          row.textContent = label;
+          const input = document.createElement('textarea');
+          input.name = language + ':' + field;
+          input.rows = field === 'intro' ? 3 : 1;
+          input.maxLength = 1200;
+          input.required = true;
+          input.value = data[language][field];
+          row.append(input);
+          group.append(row);
+        }
+        document.querySelector('#languages').append(group);
+      }
+      button.disabled = false;
+    }
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      button.disabled = true;
+      const data = { email: form.elements.email.value };
+      for (const language of Object.keys(languages)) {
+        data[language] = Object.fromEntries(Object.keys(labels).map(field => [field, form.elements[language + ':' + field].value]));
+      }
+      try {
+        const response = await fetch('/content', { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Editor-Token': '__LOCAL_TOKEN__' }, body: JSON.stringify(data) });
+        if (!response.ok) throw new Error(await response.text());
+        status.textContent = '已保存。提交并推送到 GitHub 后，线上官网会更新。';
+      } catch (error) {
+        status.textContent = '保存失败：' + error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+    load().catch(error => { status.textContent = '读取失败：' + error.message; });
+  </script>
+</body>
+</html>

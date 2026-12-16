@@ -122,3 +122,17 @@ footer { display: flex; justify-content: space-between; padding-block: 25px; col
   .work { padding: 16px; margin-bottom: 38px; }
   .about-inner { padding-block: 27px; gap: 13px; }
 }
+
+.featured-film { position: relative; }
+.featured-film::after {
+  content: "";
+  position: absolute;
+  inset: auto 12% 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #aebdff, transparent);
+  pointer-events: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .discipline { transition: border-color 240ms ease, box-shadow 240ms ease, translate 240ms ease; }
+  .discipline:hover { translate: 0 -3px; border-color: #a3b1ef; box-shadow: 0 10px 24px #28356812; }
+}
