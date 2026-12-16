@@ -162,3 +162,26 @@ function renderProductEditor() {
     productEditor.append(card);
   }
 }
+
+document.querySelector('#check-access').addEventListener('click', async event => {
+  const token = tokenField.value.trim();
+  if (!token) {
+    status.textContent = '先输入仓库专用令牌，再检查权限。';
+    return;
+  }
+  const button = event.currentTarget;
+  button.disabled = true;
+  status.textContent = '正在检查 GitHub 仓库权限…';
+  try {
+    const response = await fetch('https://api.github.com/repos/MagicHurryPotter/leo-studio', { headers: githubHeaders(token) });
+    if (!response.ok) throw new Error('GitHub 拒绝读取仓库（HTTP ' + response.status + '）。');
+    const { permissions } = await response.json();
+    status.textContent = permissions?.push
+      ? '此账号具备仓库写入角色。实际发布还取决于令牌的内容写入范围和分支规则。'
+      : 'GitHub 未返回仓库写入角色。请在 GitHub 核查协作者权限及令牌范围。';
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});

@@ -21,7 +21,7 @@ const entries = [
   ['.ai p', null, 'Start with a specific creative or work problem and find where AI can genuinely help.', '制作や仕事の具体的な課題から出発し、AIが役立つ場面を見つけます。'],
   ['.work-copy .label', null, 'Game project', 'ゲーム作品'],
   ['.work-copy > p', null, 'A football game that plays by its own rules. Terrain and items can bend the ball’s path and change your plans for the next kick.', '一筋縄ではいかないサッカーゲーム。地形やアイテムがボールの軌道を変え、次の一手を変えます。'],
-  ['.game-stage img', 'alt', 'BUMBLE GOAL gameplay screenshot of two teams playing on a grass pitch', '芝のピッチで2チームが対戦する「BUMBLE GOAL」のゲーム画面'],
+  ['.game-stage img', 'alt', 'BUMBLE GOAL app icon with a donkey and a football', 'ロバとサッカーボールを描いた「BUMBLE GOAL」のアプリアイコン'],
   ['#about-title', null, 'About LEO & WONDER', 'LEO & WONDERについて'],
   ['.about-copy > p:first-child', null, 'We speak plainly and get to the point. When something is new to us, we start with the basics, try it ourselves, and keep refining the idea until it works.', '言葉は少なく、伝えることは的確に。初めてのことは一から学び、自分たちで試し、アイデアが実際に機能するまで一歩ずつ詰めていきます。'],
   ['.motto', null, 'We’re a different kind of creator.', '私たちは、ひと味違うつくり手です。'],

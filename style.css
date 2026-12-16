@@ -191,3 +191,6 @@ footer { display: flex; justify-content: space-between; padding-block: 25px; col
 .product-card img { width: min(100%, 380px); aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
 .product-card > div { flex: 1 1 250px; }
 .product-card p { margin-top: 8px; color: var(--muted); }
+
+.game-stage { display: grid; place-items: center; padding: clamp(14px, 4vw, 36px); background: radial-gradient(ellipse at 55% 40%, #255c38, #09291f 72%); }
+.game-stage img { width: min(100%, 310px); aspect-ratio: 1; object-fit: contain; border-radius: 16px; box-shadow: 0 16px 36px #00130f85; }
