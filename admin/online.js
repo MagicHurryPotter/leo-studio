@@ -3,7 +3,9 @@ const status = document.querySelector('#status');
 const tokenField = document.querySelector('#token');
 const submit = document.querySelector('#publish');
 const copy = document.querySelector('#copy');
-const fields = { headline: '首屏标题', intro: '首屏介绍', practice: '开发方向标题', motto: '工作室座右铭' };
+const fields = { headline: '首屏标题', intro: '首屏介绍', practice: '开发方向标题', motto: '工作室座右铭', practiceIntro: '开发方向说明', miniDescription: '小程序介绍', gameDescription: '游戏开发介绍', aiDescription: '人工智能介绍', featuredDescription: 'BUMBLE GOAL 介绍', about: '关于工作室' };
+const productEditor = document.querySelector('#product-editor');
+const addProduct = document.querySelector('#add-product');
 const endpoint = 'https://api.github.com/repos/MagicHurryPotter/leo-studio/contents/content.json';
 let content;
 
@@ -14,26 +16,31 @@ for (const [name, label] of Object.entries(fields)) {
   input.name = name;
   input.rows = name === 'intro' ? 3 : 1;
   input.maxLength = 1200;
-  input.required = true;
+  input.required = ['headline', 'intro', 'practice', 'motto'].includes(name);
   row.append(input);
   document.querySelector('#fields').append(row);
 }
 
 function showLanguage() {
   const current = content[form.elements.language.value];
-  for (const field of Object.keys(fields)) form.elements[field].value = current[field];
+  for (const field of Object.keys(fields)) form.elements[field].value = current[field] || "";
+  renderProductEditor();
 }
 
 function serialize() {
   if (!form.reportValidity()) return null;
-  const result = { ...content, email: form.elements.email.value.trim() };
+  const result = { ...content, email: form.elements.email.value.trim(), featuredImage: form.elements.featuredImage.value.trim(), filmPoster: form.elements.filmPoster.value.trim() };
   for (const language of ['zh-CN', 'en', 'ja']) {
-    for (const field of Object.keys(fields)) {
+    for (const field of ['headline', 'intro', 'practice', 'motto']) {
       if (!result[language]?.[field]?.trim()) {
         status.textContent = '所有语种的文案都需要填写。';
         return null;
       }
     }
+  }
+  if (result.products.some(product => !product['zh-CN'].title.trim())) {
+    status.textContent = '每个产品需要填写中文名称，未填写的其他语种会沿用中文。';
+    return null;
   }
   return JSON.stringify(result, null, 2) + '\n';
 }
@@ -58,7 +65,11 @@ async function load() {
   const bytes = Uint8Array.from(atob(file.content), c => c.charCodeAt(0));
   content = JSON.parse(new TextDecoder().decode(bytes));
   form.dataset.sha = file.sha;
+  content.products ??= [];
   form.elements.email.value = content.email;
+  form.elements.featuredImage.value = content.featuredImage || "";
+  form.elements.filmPoster.value = content.filmPoster || "";
+  addProduct.disabled = false;
   showLanguage();
   submit.disabled = false;
   copy.disabled = false;
@@ -107,3 +118,47 @@ form.addEventListener('submit', async event => {
 });
 
 load().catch(error => { status.textContent = error.message; });
+
+addProduct.addEventListener('click', () => {
+  const blank = () => ({ title: '', description: '' });
+  content.products.push({ image: '', url: '', 'zh-CN': blank(), en: blank(), ja: blank() });
+  renderProductEditor();
+  productEditor.lastElementChild?.querySelector('input')?.focus();
+});
+
+function renderProductEditor() {
+  const language = form.elements.language.value;
+  productEditor.replaceChildren();
+  for (const [index, product] of content.products.entries()) {
+    const card = document.createElement('fieldset');
+    const legend = document.createElement('legend');
+    legend.textContent = '产品 ' + (index + 1);
+    card.append(legend);
+    product[language] ??= { title: '', description: '' };
+    const fields = [
+      [product[language], 'title', '产品名称'],
+      [product[language], 'description', '产品介绍'],
+      [product, 'image', '产品图片路径或 HTTPS 链接'],
+      [product, 'url', '产品详情链接（可选）']
+    ];
+    for (const [owner, key, name] of fields) {
+      const row = document.createElement('label');
+      row.textContent = name;
+      const input = document.createElement(key === 'description' ? 'textarea' : 'input');
+      input.value = owner[key] || '';
+      input.maxLength = 1200;
+      input.addEventListener('input', () => { owner[key] = input.value; });
+      row.append(input);
+      card.append(row);
+    }
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = '移除此产品';
+    remove.addEventListener('click', () => {
+      content.products.splice(index, 1);
+      renderProductEditor();
+    });
+    card.append(remove);
+    productEditor.append(card);
+  }
+}

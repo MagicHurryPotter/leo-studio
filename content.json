@@ -4,18 +4,39 @@
     "headline": "努力创造不同。",
     "intro": "我们是一家非传统的创意公司。我们卖点子，也把天马行空的想法做成不一样的用户体验。",
     "practice": "点子先行，开发打底",
-    "motto": "我们是不一样的创造者。"
+    "motto": "我们是不一样的创造者。",
+    "practiceIntro": "点子决定体验，设计和开发让它落地。我们从实际需求出发，选择合适的小程序、游戏或 AI 方案，也愿意探索陌生领域。",
+    "miniDescription": "把复杂流程做成上手即用的小程序，让用户少走几步。",
+    "gameDescription": "从一条有趣的规则出发，打磨操作手感、场景和关卡，让玩家愿意再玩一局。",
+    "aiDescription": "从创作或工作中的具体难题出发，验证 AI 在哪些环节能真正帮上忙。",
+    "featuredDescription": "一款不按常理出牌的足球游戏。球场地形和道具会改变球路，也会打乱下一脚的计划。",
+    "about": "我们话不多，但每句话都尽量说到点上。碰到没做过的事，我们愿意从头学、动手试，一步一步把点子做实。"
   },
   "en": {
     "headline": "Make something different.",
     "intro": "We’re an unconventional creative studio. We sell ideas and turn wild thinking into experiences people can actually use and enjoy.",
     "practice": "Ideas first. Development makes them real.",
-    "motto": "We’re a different kind of creator."
+    "motto": "We’re a different kind of creator.",
+    "practiceIntro": "Ideas shape the experience. Design and development bring those ideas to life. We work across mini apps, games and AI, choosing what fits each project and exploring unfamiliar territory when an idea calls for it.",
+    "miniDescription": "Turn complicated workflows into tools people can use right away, with fewer steps.",
+    "gameDescription": "Start with an interesting rule, then refine the controls, environments and levels so players want one more round.",
+    "aiDescription": "Start with a specific creative or work problem and find where AI can genuinely help.",
+    "featuredDescription": "A football game that plays by its own rules. Terrain and items can bend the ball’s path and change your plans for the next kick.",
+    "about": "We speak plainly and get to the point. When something is new to us, we start with the basics, try it ourselves, and keep refining the idea until it works."
   },
   "ja": {
     "headline": "ひと味違うものを、つくる。",
     "intro": "私たちは、型にはまらないクリエイティブスタジオです。アイデアを提供し、自由な発想を、実際に使って楽しめる体験に変えます。",
     "practice": "アイデアを、開発で形に。",
-    "motto": "私たちは、ひと味違うつくり手です。"
-  }
+    "motto": "私たちは、ひと味違うつくり手です。",
+    "practiceIntro": "体験の出発点はアイデアです。ミニアプリ、ゲーム、AIの中から、課題に合う手段を選び、デザインと開発でアイデアを形にします。未知の分野にも踏み出します。",
+    "miniDescription": "複雑な手順を、すぐに使えて、少ない操作で済むツールにします。",
+    "gameDescription": "面白いルールを出発点に、操作感や世界、ステージを磨き、もう一度遊びたくなるゲームをつくります。",
+    "aiDescription": "制作や仕事の具体的な課題から出発し、AIが役立つ場面を見つけます。",
+    "featuredDescription": "一筋縄ではいかないサッカーゲーム。地形やアイテムがボールの軌道を変え、次の一手を変えます。",
+    "about": "言葉は少なく、伝えることは的確に。初めてのことは一から学び、自分たちで試し、アイデアが実際に機能するまで一歩ずつ詰めていきます。"
+  },
+  "featuredImage": "football.png",
+  "filmPoster": "",
+  "products": []
 }

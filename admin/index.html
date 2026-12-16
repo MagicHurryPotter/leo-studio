@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>LEO &amp; WONDER · 网站后台</title>
-  <script src="./online.js" defer></script>
+  <script src="./online.js?v=2" defer></script>
   <style>
     * { box-sizing: border-box; }
     body { background: #f7f8fc; color: #1c2541; font: 15px/1.6 system-ui, sans-serif; margin: 0; }
     main { width: min(780px, calc(100% - 32px)); margin: 34px auto; }
     h1 { font-size: 27px; }
-    form, section, fieldset, label { display: grid; gap: 8px; }
+    form, section, fieldset, label, #fields, #product-editor { display: grid; gap: 8px; }
     form, section { gap: 15px; }
     section, fieldset { background: #fff; border: 1px solid #dce2ef; border-radius: 10px; padding: 15px; margin: 0; min-width: 0; }
     input, textarea, select, button { font: inherit; padding: 8px; border: 1px solid #bac5db; border-radius: 5px; }
@@ -30,7 +30,20 @@
     <form>
       <label>公开联系邮箱 <input name="email" type="email" required></label>
       <label>编辑语言 <select name="language"><option value="zh-CN">简体中文</option><option value="en">English</option><option value="ja">日本語</option></select></label>
-      <div id="fields"></div>
+      <section aria-label="模块文案"><h2>模块文案</h2><div id="fields"></div></section>
+      <section aria-label="网站图片">
+        <h2>网站图片</h2>
+        <label>BUMBLE GOAL 配图 <input name="featuredImage" placeholder="例如 football.png 或 https://…"></label>
+        <label>品牌短片封面 <input name="filmPoster" placeholder="留空使用影片第一帧"></label>
+        <p>可填写 HTTPS 图片链接，或仓库里的相对路径。上传并提交后，填写文件名或如 images/product.jpg 的路径。</p>
+        <a href="https://github.com/MagicHurryPotter/leo-studio/upload/main" target="_blank" rel="noopener">在 GitHub 上传图片</a>
+      </section>
+      <section aria-label="产品介绍">
+        <h2>产品介绍</h2>
+        <p>在此添加的产品会展示在作品区下方。产品名和介绍随页首选择的编辑语言切换。</p>
+        <button id="add-product" type="button" disabled>新增产品</button>
+        <div id="product-editor"></div>
+      </section>
       <section aria-label="发布选项">
         <label>GitHub 发布令牌（可选） <input id="token" type="password" autocomplete="off"></label>
         <p>填入仅能写入本仓库内容的 GitHub 令牌，就能从此页直接提交。令牌只用于发送本次请求。也可以复制内容，然后登录 GitHub 提交。</p>

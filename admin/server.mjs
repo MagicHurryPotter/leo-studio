@@ -56,7 +56,10 @@ createServer(async (req, res) => {
         if (size > 64000) return send(res, 413, 'text/plain', 'Content too large');
         chunks.push(chunk);
       }
-      const content = validate(JSON.parse(Buffer.concat(chunks).toString('utf8')));
+      const updates = validate(JSON.parse(Buffer.concat(chunks).toString('utf8')));
+      const current = JSON.parse((await readFile(contentPath, 'utf8')).replace(/^\uFEFF/, ''));
+      const content = { ...current, ...updates };
+      for (const language of languages) content[language] = { ...current[language], ...updates[language] };
       const temporary = contentPath + '.' + randomUUID() + '.tmp';
       await writeFile(temporary, JSON.stringify(content, null, 2) + '\n', { flag: 'wx' });
       await rename(temporary, contentPath);

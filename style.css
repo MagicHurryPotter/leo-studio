@@ -185,3 +185,9 @@ footer { display: flex; justify-content: space-between; padding-block: 25px; col
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress { display: none; }
 }
+
+.product-list:not(:empty) { display: grid; gap: 16px; margin-bottom: 56px; }
+.product-card { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: #f7f9ff; }
+.product-card img { width: min(100%, 380px); aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+.product-card > div { flex: 1 1 250px; }
+.product-card p { margin-top: 8px; color: var(--muted); }

@@ -1,3 +1,4 @@
+let siteContent;
 const entries = [
   ['.header nav', 'aria-label', 'Main navigation', 'メインナビゲーション'],
   ['.language-picker', 'aria-label', 'Select language', '言語を選択'],
@@ -45,6 +46,7 @@ const key = 'leo-wonder-language';
 function setLanguage(language) {
   document.documentElement.lang = language;
   picker.value = language;
+  renderProducts(language);
   for (const { element, attribute, values } of translated) {
     if (attribute === 'text-prefix') element.firstChild.nodeValue = values[language] + ' ';
     else if (attribute) element.setAttribute(attribute, values[language]);
@@ -69,17 +71,28 @@ const editableFields = {
   intro: '.hero-copy p:not(.studio-name)',
   practice: '#practice-title',
   motto: '.motto',
+  practiceIntro: '.practice-intro',
+  miniDescription: '.mini p',
+  gameDescription: '.game p',
+  aiDescription: '.ai p',
+  featuredDescription: '.work-copy > p',
+  about: '.about-copy > p:first-child',
 };
 
 fetch('./content.json', { cache: 'no-cache' })
   .then(response => response.ok ? response.json() : null)
   .then(content => {
     if (!content) return;
+    siteContent = content;
+    const image = mediaLink(content.featuredImage);
+    if (image) document.querySelector(".game-stage img").src = image;
+    const poster = mediaLink(content.filmPoster);
+    if (poster) document.querySelector(".featured-film video").poster = poster;
     for (const { element, values } of translated) {
       const field = Object.keys(editableFields).find(key => document.querySelector(editableFields[key]) === element);
       if (!field) continue;
       for (const language of supported) {
-        if (typeof content[language]?.[field] === 'string') values[language] = content[language][field];
+        if (typeof content[language]?.[field] === 'string' && content[language][field].trim()) values[language] = content[language][field];
       }
     }
     setLanguage(picker.value);
@@ -90,3 +103,54 @@ fetch('./content.json', { cache: 'no-cache' })
     }
   })
   .catch(() => { /* Use the built-in copy when the content file is unavailable. */ });
+
+function mediaLink(value) {
+  if (typeof value !== 'string' || !value.trim()) return null;
+  try {
+    const url = new URL(value.trim(), document.baseURI);
+    return url.protocol === 'https:' || url.origin === location.origin ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function renderProducts(language) {
+  const list = document.querySelector('#products');
+  list.replaceChildren();
+  if (!Array.isArray(siteContent?.products)) return;
+  for (const product of siteContent.products) {
+    const localized = product[language] || {};
+    const title = localized.title || product['zh-CN']?.title;
+    const description = localized.description || product['zh-CN']?.description;
+    if (!title) continue;
+    const article = document.createElement('article');
+    article.className = 'product-card';
+    const image = mediaLink(product.image);
+    if (image) {
+      const visual = document.createElement('img');
+      visual.src = image;
+      visual.alt = title;
+      visual.loading = 'lazy';
+      article.append(visual);
+    }
+    const copy = document.createElement('div');
+    const heading = document.createElement('h2');
+    heading.textContent = title;
+    copy.append(heading);
+    if (description) {
+      const body = document.createElement('p');
+      body.textContent = description;
+      copy.append(body);
+    }
+    const url = mediaLink(product.url);
+    if (url) {
+      const link = document.createElement('a');
+      link.href = url;
+      link.className = 'button';
+      link.textContent = { 'zh-CN': '了解产品', en: 'Explore product', ja: '製品を見る' }[language];
+      copy.append(link);
+    }
+    article.append(copy);
+    list.append(article);
+  }
+}
