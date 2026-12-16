@@ -1,0 +1,66 @@
+const entries = [
+  ['.header nav', 'aria-label', 'Main navigation', 'メインナビゲーション'],
+  ['.language-picker', 'aria-label', 'Select language', '言語を選択'],
+  ['a[href="#practice"]', null, 'What we do', '事業内容'],
+  ['a[href="#work"]', null, 'Work', '制作実績'],
+  ['a[href="#about"]', null, 'About', '私たちについて'],
+  ['#headline', null, 'Make something different.', 'ひと味違うものを、つくる。'],
+  ['.hero-copy p:not(.studio-name)', null, 'We’re an unconventional creative studio. We sell ideas and turn wild thinking into experiences people can actually use and enjoy.', '私たちは、型にはまらないクリエイティブスタジオです。アイデアを提供し、自由な発想を、実際に使って楽しめる体験に変えます。'],
+  ['.hero-copy .button', null, 'See how we work', '私たちの仕事を見る'],
+  ['.featured-film video', 'aria-label', 'Play NEXT BLOCK, our studio film', 'スタジオ映像「NEXT BLOCK」を再生'],
+  ['.featured-film video a', null, 'Open film', '映像を開く'],
+  ['.featured-film figcaption > span', null, 'Studio film · 0:12', 'スタジオ映像 · 0:12'],
+  ['#practice-title', null, 'Ideas first. Development makes them real.', '発想が先にあり、開発が形にする。'],
+  ['.practice-intro', null, 'Ideas shape the experience. Design and development bring it to life. We choose the right approach across mini apps, games and AI, and we’re willing to try what we haven’t done before.', '体験の出発点はアイデアです。デザインと開発で形にし、ミニアプリ、ゲーム、AIから課題に合う方法を選びます。未知の分野にも踏み出します。'],
+  ['.mini h3', null, 'Mini apps', 'ミニアプリ'],
+  ['.mini p', null, 'Turn complicated workflows into tools people can use right away, with fewer steps.', '複雑な手順を、すぐに使えて少ない操作で済むツールにします。'],
+  ['.game h3', null, 'Games', 'ゲーム'],
+  ['.game p', null, 'Start with an interesting rule, then refine the controls, worlds and levels until players want one more round.', '面白いルールを出発点に、操作感や世界、ステージを磨き、もう一度遊びたくなるゲームをつくります。'],
+  ['.ai h3', null, 'AI projects', 'AIプロジェクト'],
+  ['.ai p', null, 'Start with a specific creative or work problem and find where AI can genuinely help.', '制作や仕事の具体的な課題から出発し、AIが役立つ場面を見つけます。'],
+  ['.work-copy .label', null, 'Game project', 'ゲーム作品'],
+  ['.work-copy > p', null, 'A football game that plays by its own rules. Terrain and items can bend the ball’s path and upend your plans for the next kick.', '一筋縄ではいかないサッカーゲーム。地形やアイテムがボールの軌道を変え、次の一蹴の狙いを狂わせます。'],
+  ['.game-stage img', 'alt', 'BUMBLE GOAL gameplay screenshot of two teams playing on a grass pitch', '芝のピッチで2チームが対戦する「BUMBLE GOAL」のゲーム画面'],
+  ['#about-title', null, 'About LEO & WONDER', 'LEO & WONDERについて'],
+  ['.about-copy > p:first-child', null, 'We keep our words few and precise. When something is new to us, we learn it from scratch, try it ourselves, and work through the details until the idea holds up.', '言葉は少なく、伝えることは的確に。初めてのことは一から学び、自分たちで試し、アイデアが実際に機能するまで一歩ずつ詰めていきます。'],
+  ['.motto', null, 'We’re a different kind of creator.', '私たちは、ひと味違うつくり手です。'],
+  ['.contact', 'text-prefix', 'Work with us', 'お仕事・協業のお問い合わせ'],
+  ['footer a', null, 'Back to top ↑', 'ページ上部へ ↑'],
+  ['meta[name="description"]', 'content', 'LEO & WONDER is an unconventional creative studio working across mini apps, games and AI.', 'LEO & WONDERは、ミニアプリ、ゲーム、AIに取り組むクリエイティブスタジオです。'],
+  ['title', null, 'LEO & WONDER · Make something different', 'LEO & WONDER · ひと味違うものを、つくる']
+];
+
+const translated = entries.map(([selector, attribute, en, ja]) => {
+  const element = document.querySelector(selector);
+  const original = attribute === 'text-prefix'
+    ? element.firstChild.nodeValue
+    : attribute ? element.getAttribute(attribute) : element.textContent;
+  return { element, attribute, values: { 'zh-CN': original, en, ja } };
+});
+
+const picker = document.querySelector('.language-picker');
+const supported = new Set(['zh-CN', 'en', 'ja']);
+const key = 'leo-wonder-language';
+
+function setLanguage(language) {
+  document.documentElement.lang = language;
+  picker.value = language;
+  for (const { element, attribute, values } of translated) {
+    if (attribute === 'text-prefix') element.firstChild.nodeValue = values[language] + ' ';
+    else if (attribute) element.setAttribute(attribute, values[language]);
+    else element.textContent = values[language];
+  }
+}
+
+const requested = new URLSearchParams(location.search).get('lang');
+let stored;
+try { stored = localStorage.getItem(key); } catch {}
+setLanguage(supported.has(requested) ? requested : supported.has(stored) ? stored : 'zh-CN');
+picker.addEventListener('change', () => {
+  const language = picker.value;
+  setLanguage(language);
+  try { localStorage.setItem(key, language); } catch {}
+  const url = new URL(location.href);
+  url.searchParams.set('lang', language);
+  history.replaceState(null, '', url);
+});
