@@ -3,19 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="LEO 工作室开发小程序、游戏和 AI 应用。努力创造不同。">
-  <meta name="theme-color" content="#f7f7f5">
-  <title>LEO 工作室 · 努力创造不同</title>
+  <meta name="description" content="LEO &amp; WONDER是一家非传统的创意公司。我们提供点子，用设计和开发把它做成不一样的用户体验。">
+  <meta name="theme-color" content="#ffffff">
+  <title>LEO &amp; WONDER · 努力创造不同</title>
   <link rel="stylesheet" href="./style.css">
-  <script src="./motion.js" defer></script>
 </head>
 <body id="top">
   <header>
     <div class="container header">
-      <a class="brand" href="#top">LEO<span>工作室</span></a>
+      <a class="brand" href="#top">LEO <span>&amp; WONDER</span></a>
       <nav aria-label="主导航">
-        <a href="#work">作品</a>
         <a href="#practice">开发方向</a>
+        <a href="#work">作品</a>
         <a href="#about">关于我们</a>
       </nav>
     </div>
@@ -23,41 +22,53 @@
   <main>
     <section class="hero container" aria-labelledby="headline">
       <div class="hero-copy">
+        <p class="studio-name">LEO &amp; WONDER</p>
         <h1 id="headline">努力创造不同。</h1>
-        <p>我们开发小程序、游戏和 AI 应用。</p>
-        <a class="button" href="#work">查看工作室作品</a>
+        <p>我们是一家非传统的创意公司。我们卖点子，也把天马行空的想法做成不一样的用户体验。</p>
+        <a class="button" href="#practice">看看我们怎么做</a>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <img src="./hero.jpg" alt="" width="1440" height="960" fetchpriority="high">
+      <figure class="studio-visual"><img src="./next-block-cover.jpg" alt="长发的 Leo 坐在地上，用木积木搭建一座城堡" fetchpriority="high"></figure>
+    </section>
+
+    <section class="container practice" id="practice" aria-labelledby="practice-title">
+      <h2 id="practice-title">点子先行，开发打底</h2>
+      <p class="practice-intro">点子决定体验，设计和开发让它落地。我们在小程序、游戏和 AI 应用之间选择合适的做法，也愿意走进还不熟悉的领域。</p>
+      <div class="disciplines">
+        <article class="discipline mini"><div class="diagram" aria-hidden="true"><i></i><i></i><i></i></div><h3>小程序</h3><p>把复杂流程做成打开就会用的体验，让用户少走几步。</p></article>
+        <article class="discipline game"><div class="diagram" aria-hidden="true"><i></i><i></i><i></i></div><h3>游戏</h3><p>从一个有趣的规则出发，把手感、场景和关卡做成玩家愿意再玩一局的理由。</p></article>
+        <article class="discipline ai"><div class="diagram" aria-hidden="true"><i></i><i></i><i></i></div><h3>人工智能</h3><p>从创作或工作中的具体难题出发，试出 AI 真正能帮上忙的地方。</p></article>
       </div>
     </section>
 
     <section class="container work" id="work" aria-labelledby="work-title">
       <div class="work-copy">
-        <div><p class="label">游戏作品</p><h2 id="work-title">球呢？！</h2></div>
+        <div><p class="label">游戏作品</p><h2 id="work-title">BUMBLE GOAL</h2></div>
         <p>一款不按常理出牌的足球游戏。球场地形和道具会改变球路，也会打乱下一脚的计划。</p>
       </div>
       <figure class="game-stage">
-        <img src="./football.png" alt="《球呢？！》实机截图，两队球员在草坪球场上比赛" loading="lazy" decoding="async">
+        <img src="./football.png" alt="BUMBLE GOAL 实机截图，两队球员在草坪球场上比赛" loading="lazy" decoding="async">
       </figure>
     </section>
 
-    <section class="container practice" id="practice" aria-labelledby="practice-title">
-      <h2 id="practice-title">开发方向</h2>
-      <div class="disciplines">
-        <article><h3>小程序</h3><p>把日常工具和业务流程做成打开即用的应用。</p></article>
-        <article><h3>游戏</h3><p>从玩法原型出发，打磨操作手感、场景与关卡。</p></article>
-        <article><h3>人工智能</h3><p>把 AI 用在具体任务里，辅助创作、整理信息与处理重复流程。</p></article>
-      </div>
+    <section class="container brand-film" aria-labelledby="film-title">
+      <p class="label">品牌短片</p>
+      <h2 id="film-title">NEXT BLOCK</h2>
+      <p>长头发的 LEO 坐在地上搭积木。他把最后一块积木换了个方向，搭出一扇门。门一开，几块小积木长成了一座童话城堡。</p>
+      <video controls playsinline preload="metadata" poster="./next-block-cover.jpg" aria-label="播放品牌短片 NEXT BLOCK">
+        <source src="./next-block.mp4" type="video/mp4">
+        <a href="./next-block.mp4">打开短片</a>
+      </video>
     </section>
-
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="container about-inner">
-        <h2 id="about-title">关于 LEO 工作室</h2>
-        <p>我们从一个值得解决的问题，或一个想亲手试试的点子出发。先做出能用、能玩的版本，再根据实际体验打磨细节。</p>
+        <h2 id="about-title">关于 LEO &amp; WONDER</h2>
+        <div class="about-copy">
+          <p>我们话不多，但每句话都尽量说到点上。碰到没做过的事，我们愿意从头学、动手试，一步一步把点子做实。</p>
+          <p class="motto">我们是不一样的创造者。</p>
+        </div>
       </div>
     </section>
   </main>
-  <footer class="container"><span>© LEO 工作室</span><a href="#top">回到顶部 ↑</a></footer>
+  <footer class="container"><span>© LEO &amp; WONDER</span><a href="#top">回到顶部 ↑</a></footer>
 </body>
 </html>
