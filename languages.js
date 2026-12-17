@@ -2,17 +2,23 @@ let siteContent;
 const entries = [
   ['.header nav', 'aria-label', 'Main navigation', 'メインナビゲーション'],
   ['.language-picker', 'aria-label', 'Select language', '言語を選択'],
-  ['a[href="#practice"]', null, 'What we do', '事業内容'],
-  ['a[href="#work"]', null, 'Work', '制作実績'],
-  ['a[href="#about"]', null, 'About', '私たちについて'],
+  ['[data-view="services"]', null, 'What we do', '事業内容'],
+  ['[data-view="work"]', null, 'Work', '制作実績'],
+  ['[data-view="about"]', null, 'About', '私たちについて'],
   ['#headline', null, 'Make something different.', 'ひと味違うものを、つくる。'],
   ['.hero-copy p:not(.studio-name)', null, 'We’re an unconventional creative studio. We sell ideas and turn wild thinking into experiences people can actually use and enjoy.', '私たちは、型にはまらないクリエイティブスタジオです。アイデアを提供し、自由な発想を、実際に使って楽しめる体験に変えます。'],
-  ['.hero-copy .button', null, 'See how we work', '私たちの仕事を見る'],
+  ['.hero-copy .button', null, 'Explore our work', '制作実績を見る'],
   ['.featured-film video', 'aria-label', 'Play NEXT BLOCK, our studio film', 'スタジオ映像「NEXT BLOCK」を再生'],
   ['.featured-film video a', null, 'Open film', '映像を開く'],
   ['.featured-film figcaption > span', null, 'Studio film · 0:12', 'スタジオ映像 · 0:12'],
   ['#practice-title', null, 'Ideas first. Development makes them real.', 'アイデアを、開発で形に。'],
   ['.practice-intro', null, 'Ideas shape the experience. Design and development bring those ideas to life. We work across mini apps, games and AI, choosing what fits each project and exploring unfamiliar territory when an idea calls for it.', '体験の出発点はアイデアです。ミニアプリ、ゲーム、AIの中から、課題に合う手段を選び、デザインと開発でアイデアを形にします。未知の分野にも踏み出します。'],
+  ['[data-view="home"]', null, 'Home', 'ホーム'],
+  ['.saas p', null, 'Build online tools around work that teams need to repeat and share.', '繰り返し行う作業やチームの共同作業を、使いやすいオンラインツールにします。'],
+  ['.systems h3', null, 'Information systems', '情報システム'],
+  ['.systems p', null, 'Bring forms, records and processes into one workspace so teams can find and hand off work easily.', '分散したフォームや記録、手順を一か所にまとめ、確認や引き継ぎをしやすくします。'],
+  ['.websites h3', null, 'Websites', 'ウェブサイト'],
+  ['.websites p', null, 'Design brand sites, product pages and interactive experiences that make key information easy to find.', 'ブランドサイトや製品紹介ページ、インタラクティブな体験を設計し、知りたい情報にすぐ届くようにします。'],
   ['.mini h3', null, 'Mini apps', 'ミニアプリ'],
   ['.mini p', null, 'Turn complicated workflows into tools people can use right away, with fewer steps.', '複雑な手順を、すぐに使えて、少ない操作で済むツールにします。'],
   ['.game h3', null, 'Games', 'ゲーム'],
@@ -26,7 +32,6 @@ const entries = [
   ['.about-copy > p:first-child', null, 'We speak plainly and get to the point. When something is new to us, we start with the basics, try it ourselves, and keep refining the idea until it works.', '言葉は少なく、伝えることは的確に。初めてのことは一から学び、自分たちで試し、アイデアが実際に機能するまで一歩ずつ詰めていきます。'],
   ['.motto', null, 'We’re a different kind of creator.', '私たちは、ひと味違うつくり手です。'],
   ['.contact', 'text-prefix', 'Work with us', 'お仕事・協業に関するお問い合わせ'],
-  ['.approach-nav', null, 'How we work', '進め方'],
   ['.contact-shortcut', null, 'Tell us your idea ↗', 'アイデアを相談する ↗'],
   ['#approach-title', null, 'Still just an idea? Start here.', 'まだアイデアだけでも、ここから始められます。'],
   ['.approach-heading p', null, 'You don’t need a full brief. Tell us who you’re building for, what you have in mind, and where you’re stuck.', '最初から詳しい仕様書は必要ありません。誰にどんなものを届けたいか、どこで悩んでいるかを聞かせてください。'],
@@ -36,6 +41,7 @@ const entries = [
   ['.approach-steps li:nth-child(2) p', null, 'We build a prototype or a playable flow to test the most important idea first.', '試作品や実際に遊べる流れをつくり、まず一番大切なアイデアを確かめます。'],
   ['.approach-steps li:nth-child(3) h3', null, 'Refine it with feedback', '反応をもとに磨く'],
   ['.approach-steps li:nth-child(3) p', null, 'Together, we see what clicks and what gets in the way, then decide what to build next.', '面白いところと使いにくいところを一緒に見つけ、次につくるものを決めます。'],
+  ['#portfolio-title', null, 'Products and projects', '製品と制作実績'],
   ['footer a', null, 'Back to top ↑', 'ページの先頭へ ↑'],
   ['meta[name="description"]', 'content', 'LEO & WONDER is an unconventional creative studio working across mini apps, games and AI.', 'LEO & WONDERは、ミニアプリ、ゲーム、AIに取り組むクリエイティブスタジオです。'],
   ['title', null, 'LEO & WONDER · Make something different', 'LEO & WONDER · ひと味違うものを、つくる']
@@ -127,6 +133,8 @@ function mediaLink(value) {
 function renderProducts(language) {
   const list = document.querySelector('#products');
   list.replaceChildren();
+  const portfolio = list.closest(".portfolio");
+  portfolio.hidden = true;
   if (!Array.isArray(siteContent?.products)) return;
   for (const product of siteContent.products) {
     const localized = product[language] || {};
@@ -141,12 +149,31 @@ function renderProducts(language) {
       visual.src = image;
       visual.alt = title;
       visual.loading = 'lazy';
-      article.append(visual);
+      const figure = document.createElement("figure");
+      figure.append(visual);
+      if (product.visualType) {
+        const caption = document.createElement("figcaption");
+        const captions = product.visualType === "illustration"
+          ? { "zh-CN": "流程示意", en: "Workflow illustration", ja: "ワークフローのイメージ" }
+          : { "zh-CN": "产品素材", en: "Product material", ja: "製品素材" };
+        caption.textContent = captions[language];
+        figure.append(caption);
+      }
+      article.append(figure);
     }
     const copy = document.createElement('div');
+    const detailImage = mediaLink(product.detailImage);
+    if (detailImage) {
+      const detail = document.createElement("img");
+      detail.src = detailImage;
+      detail.alt = title;
+      detail.className = "product-detail-image";
+      detail.loading = "lazy";
+      copy.append(detail);
+    }
     const heading = document.createElement('h2');
     heading.textContent = title;
-    copy.append(heading);
+    copy.prepend(heading);
     if (description) {
       const body = document.createElement('p');
       body.textContent = description;
@@ -162,5 +189,6 @@ function renderProducts(language) {
     }
     article.append(copy);
     list.append(article);
+    portfolio.hidden = false;
   }
 }

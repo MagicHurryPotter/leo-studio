@@ -138,7 +138,8 @@ function renderProductEditor() {
     const fields = [
       [product[language], 'title', '产品名称'],
       [product[language], 'description', '产品介绍'],
-      [product, 'image', '产品图片路径或 HTTPS 链接'],
+      [product, 'image', '封面图片路径或 HTTPS 链接'],
+      [product, 'detailImage', '第二张成品图片（可选）'],
       [product, 'url', '产品详情链接（可选）']
     ];
     for (const [owner, key, name] of fields) {

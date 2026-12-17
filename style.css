@@ -184,11 +184,6 @@ footer { display: flex; justify-content: space-between; padding-block: 25px; col
   .scroll-progress { display: none; }
 }
 
-.product-list:not(:empty) { display: grid; gap: 16px; margin-bottom: 56px; }
-.product-card { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: #f7f9ff; }
-.product-card img { width: min(100%, 380px); aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
-.product-card > div { flex: 1 1 250px; }
-.product-card p { margin-top: 8px; color: var(--muted); }
 
 
 .work-copy h2 { font-size: clamp(17px, 2.2vw, 22px); }
@@ -218,3 +213,29 @@ footer { display: flex; justify-content: space-between; padding-block: 25px; col
 @media (max-width: 720px) {
   .approach { grid-template-columns: 1fr; gap: 17px; margin-bottom: 36px; }
 }
+
+.portfolio { margin-bottom: 52px; }
+.product-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.product-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #f8faff; }
+.product-card figure { position: relative; background: #eaf0fb; }
+.product-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.product-card figcaption { padding: 5px 14px; color: var(--muted); background: #edf2fc; font-size: 11px; }
+.product-card > div { padding: 15px 16px 18px; }
+.product-card h2 { font-size: 18px; line-height: 1.35; }
+.product-card p { margin-top: 8px; color: var(--muted); font-size: 14px; }
+@media (max-width: 800px) {
+  .product-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .portfolio { margin-bottom: 36px; }
+  .product-list { grid-template-columns: 1fr; }
+}
+
+[data-sheet][hidden], .portfolio[hidden] { display: none; }
+nav a[aria-current="page"] { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
+.sheet-page { padding-top: clamp(32px, 6vw, 72px); }
+.saas .diagram { background: #eeedff; color: #5550a7; }
+.systems .diagram { background: #e7f5f0; color: #286955; }
+.websites .diagram { background: #f4ebff; color: #744b99; }
+
+.product-card .product-detail-image { margin-top: 10px; aspect-ratio: auto; object-fit: contain; border-radius: 5px; }

@@ -6,19 +6,20 @@
   <meta name="description" content="LEO &amp; WONDER 是一家非传统的创意公司。我们提供点子，用设计和开发把它做成不一样的用户体验。">
   <meta name="theme-color" content="#ffffff">
   <title>LEO &amp; WONDER · 努力创造不同</title>
-  <link rel="stylesheet" href="./style.css?v=studio">
-  <script src="./languages.js?v=6" defer></script>
+  <link rel="stylesheet" href="./style.css?v=sheets">
+  <script src="./languages.js?v=8" defer></script>
+  <script src="./sheets.js" defer></script>
   <script src="./motion.js?v=2" defer></script>
 </head>
 <body id="top">
   <header>
     <div class="container header">
-      <a class="brand" href="#top">LEO <span>&amp; WONDER</span></a>
+      <a class="brand" href="?view=home">LEO <span>&amp; WONDER</span></a>
       <nav aria-label="主导航">
-        <a href="#practice">开发方向</a>
-        <a href="#work">作品</a>
-        <a href="#approach" class="approach-nav">合作方式</a>
-        <a href="#about">关于我们</a>
+        <a data-view="home" href="?view=home">首页</a>
+        <a data-view="services" href="?view=services">业务</a>
+        <a data-view="work" href="?view=work">作品</a>
+        <a data-view="about" href="?view=about">关于</a>
       </nav>
       <select class="language-picker" aria-label="选择语言">
         <option value="zh-CN" lang="zh-CN">中文</option>
@@ -29,14 +30,14 @@
       <div class="scroll-progress" aria-hidden="true"></div>
   </header>
   <main>
-    <section class="hero container" aria-labelledby="headline">
+    <section class="hero container" data-sheet="home" aria-labelledby="headline">
       <div class="hero-copy">
         <p class="studio-name">LEO &amp; WONDER</p>
         <h1 id="headline">努力创造不同。</h1>
         <p>我们是一家非传统的创意公司。我们卖点子，也把天马行空的想法做成不一样的用户体验。</p>
         <div class="hero-actions">
-          <a class="button" href="#approach">看看我们怎么做</a>
-          <a class="contact-shortcut" href="#contact">聊聊你的点子 <span aria-hidden="true">↗</span></a>
+          <a class="button" href="?view=work">看看我们的作品</a>
+          <a class="contact-shortcut" href="?view=about#contact">聊聊你的点子 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <figure class="featured-film" aria-labelledby="film-title">
@@ -51,16 +52,24 @@
       </figure>
     </section>
 
-    <section class="container practice" id="practice" aria-labelledby="practice-title">
+    <section class="container practice sheet-page" data-sheet="services" id="practice" aria-labelledby="practice-title">
       <h2 id="practice-title">点子先行，开发打底</h2>
-      <p class="practice-intro">点子决定体验，设计和开发让它落地。我们从实际需求出发，选择合适的小程序、游戏或 AI 方案，也愿意探索陌生领域。</p>
+      <p class="practice-intro">点子决定体验，设计和开发让它落地。我们把设计和开发用在六个方向。根据实际需求，选择适合用户的产品形态。</p>
       <div class="disciplines">
         <article class="discipline mini"><div class="diagram" aria-hidden="true"><i></i><i></i><i></i></div><h3>小程序</h3><p>把复杂流程做成上手即用的小程序，让用户少走几步。</p></article>
         <article class="discipline game"><div class="diagram" aria-hidden="true"><i></i><i></i><i></i></div><h3>游戏</h3><p>从一条有趣的规则出发，打磨操作手感、场景和关卡，让玩家愿意再玩一局。</p></article>
+        <article class="discipline saas"><div class="diagram" aria-hidden="true"><i></i><i></i><i></i></div><h3>SaaS</h3><p>把需要反复使用的能力做成在线工具，支持日常工作和协作。</p></article>
+        <article class="discipline systems"><div class="diagram" aria-hidden="true"><i></i><i></i><i></i></div><h3>信息系统</h3><p>把分散的表单、记录和流程放到同一个工作台，方便查阅和交接。</p></article>
+        <article class="discipline websites"><div class="diagram" aria-hidden="true"><i></i><i></i><i></i></div><h3>网站</h3><p>为品牌和产品设计官网、展示页与互动体验，让访客更快找到关心的内容。</p></article>
         <article class="discipline ai"><div class="diagram" aria-hidden="true"><i></i><i></i><i></i></div><h3>人工智能</h3><p>从创作或工作中的具体难题出发，验证 AI 在哪些环节能真正帮上忙。</p></article>
       </div>
     </section>
 
+    <div data-sheet="work" class="sheet-page">
+    <section class="container portfolio" aria-labelledby="portfolio-title" hidden>
+      <h2 id="portfolio-title">产品与作品</h2>
+      <div class="product-list" id="products"></div>
+    </section>
     <section class="container work" id="work" aria-labelledby="work-title">
       <div class="work-copy">
         <div><p class="label">游戏作品</p><h2 id="work-title">BUMBLE GOAL</h2></div>
@@ -72,8 +81,8 @@
     </section>
 
 
-    <div class="container product-list" id="products"></div>
-    <section class="container approach" id="approach" aria-labelledby="approach-title">
+    </div>
+    <section class="container approach sheet-page" data-sheet="about" id="approach" aria-labelledby="approach-title">
       <div class="approach-heading">
         <h2 id="approach-title">还只有一个点子？<br>可以从这里开始。</h2>
         <p>不用先写好完整需求。告诉我们，你想为谁做点什么，以及现在卡在哪一步。</p>
@@ -84,7 +93,7 @@
         <li><h3>按实际反馈打磨</h3><p>一起看哪里有趣、哪里费劲，再决定下一步该做什么。</p></li>
       </ol>
     </section>
-    <section class="about" id="about" aria-labelledby="about-title">
+    <section class="about" data-sheet="about" id="about" aria-labelledby="about-title">
       <div class="container about-inner">
         <h2 id="about-title">关于 LEO &amp; WONDER</h2>
         <div class="about-copy">
