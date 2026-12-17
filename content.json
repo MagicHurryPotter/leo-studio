@@ -61,15 +61,15 @@
       "visualType": "product-screenshot",
       "zh-CN": {
         "title": "Wound Lens · 伤口评估",
-        "description": "围绕伤口图像的识别与整理，将图像和分析结果集中呈现，方便人工查看与复核。"
+        "description": "Wound Lens 将伤口图像与数据采集、量化测量、AI 辅助分析和建档整合在同一个工作台。可查阅历次图像和测量记录，便于随访对比与持续跟踪。"
       },
       "en": {
         "title": "Wound Lens · Wound Assessment",
-        "description": "Software for organizing and analyzing wound images, with results presented together for human review."
+        "description": "Wound Lens brings wound image and data capture, quantitative measurement, AI-assisted analysis, and recordkeeping into one workspace. Review past images and measurements to compare changes and track progress over time."
       },
       "ja": {
         "title": "Wound Lens · 創傷評価",
-        "description": "創傷画像の整理と解析を行い、画像と解析結果をまとめて人が確認できるようにするソフトウェアです。"
+        "description": "Wound Lensは、創傷画像とデータの収集、定量測定、AIによる分析支援、記録管理を一つにまとめたツールです。過去の画像や測定記録を参照し、経過の比較や継続的なフォローアップに活用できます。"
       },
       "detailImage": "wound-lens-capture.jpg"
     },
