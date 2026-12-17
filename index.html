@@ -6,10 +6,10 @@
   <meta name="description" content="LEO &amp; WONDER 是一家非传统的创意公司。我们提供点子，用设计和开发把它做成不一样的用户体验。">
   <meta name="theme-color" content="#ffffff">
   <title>LEO &amp; WONDER · 努力创造不同</title>
-  <link rel="stylesheet" href="./style.css?v=leo-story">
-  <script src="./languages.js?v=10" defer></script>
+  <link rel="stylesheet" href="./style.css?v=studio-detail">
+  <script src="./languages.js?v=11" defer></script>
   <script src="./sheets.js" defer></script>
-  <script src="./motion.js?v=2" defer></script>
+  <script src="./motion.js?v=3" defer></script>
 </head>
 <body id="top">
   <header>
@@ -40,11 +40,14 @@
           <a class="contact-shortcut" href="?view=about#contact">聊聊你的点子 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <figure class="featured-film" aria-labelledby="film-title">
-        <video controls playsinline preload="none" poster="./next-block-poster.jpg?v=2" aria-label="播放 NEXT BLOCK 品牌短片">
+      <figure class="featured-film" id="studio-film" aria-labelledby="film-title">
+        <div class="film-stage">
+          <video controls tabindex="0" playsinline preload="none" poster="./next-block-poster.jpg?v=2" aria-label="播放 NEXT BLOCK 品牌短片">
           <source src="./next-block.mp4" type="video/mp4">
           <a href="./next-block.mp4">打开短片</a>
-        </video>
+          </video>
+          <button class="film-play" type="button" aria-label="播放 NEXT BLOCK" hidden><span aria-hidden="true"></span></button>
+        </div>
         <figcaption id="film-title">
           <strong>NEXT BLOCK</strong>
           <span>品牌短片 <span aria-hidden="true">·</span> 0:12</span>
@@ -53,17 +56,13 @@
     </section>
 
     <section class="container studio-story" data-sheet="home" aria-labelledby="studio-story-title">
-      <div class="studio-story-mark" aria-hidden="true">
-        <span class="story-block story-block-blue"></span>
-        <span class="story-block story-block-orange"></span>
-        <span class="story-block story-block-arch"></span>
-      </div>
+      <figure class="studio-story-mark"><img src="./leo-story-still.jpg" width="800" height="450" alt="《NEXT BLOCK》片段：Leo 看着积木拱门亮起来" loading="lazy" decoding="async"></figure>
       <div class="studio-story-copy">
         <p class="story-label">名字从哪里来</p>
         <h2 id="studio-story-title">一切从 Leo 开始。</h2>
         <p class="story-paragraph">Leo 是我们的家人，也是工作室名字里的灵感。短片里，他把手里的积木转了个方向，几块木头就变成了一座城堡。</p>
         <p class="story-meaning">我们做东西也喜欢先问一句：如果换个做法，体验会有什么不同？</p>
-        <a class="story-link" href="#film-title">看《NEXT BLOCK》 ↗</a>
+        <a class="story-link" href="#studio-film">看《NEXT BLOCK》 ↗</a>
       </div>
     </section>
 

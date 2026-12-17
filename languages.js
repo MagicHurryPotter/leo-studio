@@ -9,6 +9,8 @@ const entries = [
   ['.hero-copy p:not(.studio-name)', null, 'We’re an unconventional creative studio. We sell ideas and turn wild thinking into experiences people can actually use and enjoy.', '私たちは、型にはまらないクリエイティブスタジオです。アイデアを提供し、自由な発想を、実際に使って楽しめる体験に変えます。'],
   ['.hero-copy .button', null, 'Explore our work', '制作実績を見る'],
   ['.featured-film video', 'aria-label', 'Play NEXT BLOCK, our studio film', 'スタジオ映像「NEXT BLOCK」を再生'],
+  ['.film-play', 'aria-label', 'Play NEXT BLOCK', '「NEXT BLOCK」を再生'],
+  ['.studio-story-mark img', 'alt', 'From NEXT BLOCK: Leo watches the wooden arch light up', '「NEXT BLOCK」の一場面。Leoが積み木のアーチに灯る光を見つめています。'],
   ['.featured-film video a', null, 'Open film', '映像を開く'],
   ['.featured-film figcaption > span', null, 'Studio film · 0:12', 'スタジオ映像 · 0:12'],
   ['#practice-title', null, 'Ideas first. Development makes them real.', 'アイデアを、開発で形に。'],

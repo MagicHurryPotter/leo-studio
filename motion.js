@@ -12,7 +12,7 @@ if (!reduceMotion.matches && 'IntersectionObserver' in window && 'animate' in El
     }
   }, { threshold: 0.18 });
 
-  for (const element of document.querySelectorAll('.discipline, .work, .about-inner')) {
+  for (const element of document.querySelectorAll('.discipline, .work, .about-inner, .studio-story, .home-section-head')) {
     observer.observe(element);
   }
 }
@@ -42,5 +42,19 @@ for (const panel of document.querySelectorAll('.discipline')) {
     panel.style.setProperty('--light-y', (event.clientY - bounds.top) + 'px');
   }, { passive: true });
 }
-film.querySelector('video').addEventListener('play', () => film.classList.add('is-playing'));
-film.querySelector('video').addEventListener('pause', () => film.classList.remove('is-playing'));
+const video = film.querySelector('video');
+const playButton = film.querySelector('.film-play');
+playButton.hidden = false;
+playButton.addEventListener('click', async () => {
+  try {
+    await video.play();
+    video.focus({ preventScroll: true });
+  } catch {
+    video.focus({ preventScroll: true });
+  }
+});
+video.addEventListener('play', () => {
+  film.classList.add('is-playing');
+  playButton.hidden = true;
+});
+video.addEventListener('pause', () => film.classList.remove('is-playing'));
