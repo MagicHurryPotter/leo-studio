@@ -167,18 +167,42 @@ function renderProducts(language) {
     const article = document.createElement('article');
     article.className = 'product-card';
     const image = mediaLink(product.image);
+    const isScreenshot = product.visualType === "product-screenshot";
     if (image) {
       const visual = document.createElement('img');
       visual.src = image;
       visual.alt = title;
       visual.loading = 'lazy';
       const figure = document.createElement("figure");
-      figure.append(visual);
+      if (isScreenshot) {
+        const gallery = document.createElement("div");
+        gallery.className = "product-screenshots";
+        const detail = mediaLink(product.detailImage);
+        for (const [index, src] of [image, detail].entries()) {
+          if (!src) continue;
+          const link = document.createElement("a");
+          link.href = src;
+          link.target = "_blank";
+          link.rel = "noopener";
+          const screen = document.createElement("img");
+          screen.src = src;
+          screen.loading = "lazy";
+          const labels = { "zh-CN": ["演示首页", "拍摄引导"], en: ["Demo home", "Capture guidance"], ja: ["デモのホーム画面", "撮影ガイド"] };
+          screen.alt = title + " · " + labels[language][index];
+          link.append(screen);
+          gallery.append(link);
+        }
+        figure.append(gallery);
+      } else {
+        figure.append(visual);
+      }
       if (product.visualType) {
         const caption = document.createElement("figcaption");
         const captions = product.visualType === "illustration"
           ? { "zh-CN": "流程示意", en: "Workflow illustration", ja: "ワークフローのイメージ" }
-          : { "zh-CN": "产品素材", en: "Product material", ja: "製品素材" };
+          : isScreenshot
+            ? { "zh-CN": "产品演示截图 · 点击放大", en: "Product demo screenshots · Open to enlarge", ja: "製品デモ画面 · クリックで拡大" }
+            : { "zh-CN": "产品素材", en: "Product material", ja: "製品素材" };
         caption.textContent = captions[language];
         figure.append(caption);
       }
@@ -186,7 +210,7 @@ function renderProducts(language) {
     }
     const copy = document.createElement('div');
     const detailImage = mediaLink(product.detailImage);
-    if (detailImage) {
+    if (detailImage && !isScreenshot) {
       const detail = document.createElement("img");
       detail.src = detailImage;
       detail.alt = title;

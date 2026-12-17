@@ -57,20 +57,21 @@
       }
     },
     {
-      "image": "wound-workflow.jpg",
-      "visualType": "illustration",
+      "image": "wound-lens-home.jpg",
+      "visualType": "product-screenshot",
       "zh-CN": {
-        "title": "伤口识别软件",
+        "title": "Wound Lens · 伤口评估",
         "description": "围绕伤口图像的识别与整理，将图像和分析结果集中呈现，方便人工查看与复核。"
       },
       "en": {
-        "title": "Wound Image Review",
+        "title": "Wound Lens · Wound Assessment",
         "description": "Software for organizing and analyzing wound images, with results presented together for human review."
       },
       "ja": {
-        "title": "創傷画像レビュー",
+        "title": "Wound Lens · 創傷評価",
         "description": "創傷画像の整理と解析を行い、画像と解析結果をまとめて人が確認できるようにするソフトウェアです。"
-      }
+      },
+      "detailImage": "wound-lens-capture.jpg"
     },
     {
       "image": "sourcing-workflow.jpg",

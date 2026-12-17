@@ -312,3 +312,7 @@ nav a[aria-current="page"] { color: var(--accent); font-weight: 700; text-decora
 .brand img { display: block; width: 86px; height: 47px; object-fit: contain; object-position: left center; }
 .studio-mark-motion { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #fbf7ef; }
 @media (max-width: 720px) { .brand img { width: 74px; height: 40px; } }
+
+.product-screenshots { display: flex; justify-content: center; gap: 8px; padding: 9px; aspect-ratio: 16 / 9; background: #e1efea; }
+.product-screenshots a { display: block; min-width: 0; height: 100%; }
+.product-card .product-screenshots img { height: 100%; width: auto; max-width: 100%; aspect-ratio: auto; object-fit: contain; border-radius: 5px; box-shadow: 0 3px 9px #19382c30; }
