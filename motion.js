@@ -58,3 +58,15 @@ video.addEventListener('play', () => {
   playButton.hidden = true;
 });
 video.addEventListener('pause', () => film.classList.remove('is-playing'));
+
+const studioMark = document.querySelector('.studio-mark-motion');
+if (!reduceMotion.matches && 'IntersectionObserver' in window && studioMark) {
+  const markObserver = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    markObserver.disconnect();
+    if (!reduceMotion.matches && studioMark.paused && studioMark.currentTime === 0) {
+      studioMark.play().catch(() => { /* Native controls remain available. */ });
+    }
+  }, { threshold: 0.55 });
+  markObserver.observe(studioMark);
+}
