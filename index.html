@@ -6,8 +6,8 @@
   <meta name="description" content="LEO &amp; WONDER 是一家非传统的创意公司。我们提供点子，用设计和开发把它做成不一样的用户体验。">
   <meta name="theme-color" content="#ffffff">
   <title>LEO &amp; WONDER · 努力创造不同</title>
-  <link rel="stylesheet" href="./style.css?v=12">
-  <script src="./languages.js?v=5" defer></script>
+  <link rel="stylesheet" href="./style.css?v=studio">
+  <script src="./languages.js?v=6" defer></script>
   <script src="./motion.js?v=2" defer></script>
 </head>
 <body id="top">
@@ -17,6 +17,7 @@
       <nav aria-label="主导航">
         <a href="#practice">开发方向</a>
         <a href="#work">作品</a>
+        <a href="#approach" class="approach-nav">合作方式</a>
         <a href="#about">关于我们</a>
       </nav>
       <select class="language-picker" aria-label="选择语言">
@@ -33,7 +34,10 @@
         <p class="studio-name">LEO &amp; WONDER</p>
         <h1 id="headline">努力创造不同。</h1>
         <p>我们是一家非传统的创意公司。我们卖点子，也把天马行空的想法做成不一样的用户体验。</p>
-        <a class="button" href="#practice">看看我们怎么做</a>
+        <div class="hero-actions">
+          <a class="button" href="#approach">看看我们怎么做</a>
+          <a class="contact-shortcut" href="#contact">聊聊你的点子 <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
       <figure class="featured-film" aria-labelledby="film-title">
         <video controls playsinline preload="none" poster="./next-block-poster.jpg?v=2" aria-label="播放 NEXT BLOCK 品牌短片">
@@ -69,13 +73,24 @@
 
 
     <div class="container product-list" id="products"></div>
+    <section class="container approach" id="approach" aria-labelledby="approach-title">
+      <div class="approach-heading">
+        <h2 id="approach-title">还只有一个点子？<br>可以从这里开始。</h2>
+        <p>不用先写好完整需求。告诉我们，你想为谁做点什么，以及现在卡在哪一步。</p>
+      </div>
+      <ol class="approach-steps">
+        <li><h3>把问题说清楚</h3><p>先聊谁会用、在什么场景用，以及你想让这次体验有什么不同。</p></li>
+        <li><h3>做一个能试的版本</h3><p>用原型或一段可玩的流程，先验证最关键的想法。</p></li>
+        <li><h3>按实际反馈打磨</h3><p>一起看哪里有趣、哪里费劲，再决定下一步该做什么。</p></li>
+      </ol>
+    </section>
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="container about-inner">
         <h2 id="about-title">关于 LEO &amp; WONDER</h2>
         <div class="about-copy">
           <p>我们话不多，但每句话都尽量说到点上。碰到没做过的事，我们愿意从头学、动手试，一步一步把点子做实。</p>
           <p class="motto">我们是不一样的创造者。</p>
-          <p class="contact">商务与合作 <a href="mailto:leiyu9178@gmail.com">leiyu9178@gmail.com</a></p>
+          <p class="contact" id="contact">商务与合作 <a href="mailto:leiyu9178@gmail.com">leiyu9178@gmail.com</a></p>
         </div>
       </div>
     </section>
