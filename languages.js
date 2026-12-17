@@ -41,6 +41,20 @@ const entries = [
   ['.approach-steps li:nth-child(2) p', null, 'We build a prototype or a playable flow to test the most important idea first.', '試作品や実際に遊べる流れをつくり、まず一番大切なアイデアを確かめます。'],
   ['.approach-steps li:nth-child(3) h3', null, 'Refine it with feedback', '反応をもとに磨く'],
   ['.approach-steps li:nth-child(3) p', null, 'Together, we see what clicks and what gets in the way, then decide what to build next.', '面白いところと使いにくいところを一緒に見つけ、次につくるものを決めます。'],
+  ['#home-work-title', null, 'Selected work', '主な制作実績'],
+  ['.home-work .home-section-head p', null, 'From commercial video and image review to procurement automation, see what these ideas became.', '広告動画、画像レビュー、調達の自動化。アイデアがどんな形になったかをご覧ください。'],
+  ['.home-work-link', null, 'All projects ↗', 'すべての制作実績 ↗'],
+  ['#home-services-title', null, 'What can we build together?', '一緒に何をつくれるか'],
+  ['.home-services .home-section-head p', null, 'From compact apps for customers to systems that support entire teams, we choose the format that fits the work.', '利用者向けの小さなアプリから、チームを支えるシステムまで。目的に合った形を選びます。'],
+  ['.home-services-link', null, 'Explore services ↗', '事業内容を見る ↗'],
+  ['.home-service-list li:nth-child(1)', null, 'Mini apps', 'ミニアプリ'],
+  ['.home-service-list li:nth-child(2)', null, 'Games', 'ゲーム'],
+  ['.home-service-list li:nth-child(4)', null, 'Information systems', '情報システム'],
+  ['.home-service-list li:nth-child(5)', null, 'Websites', 'ウェブサイト'],
+  ['.home-service-list li:nth-child(6)', null, 'AI projects', 'AIプロジェクト'],
+  ['#home-contact-title', null, 'Have an idea you’d like to try?', '試してみたいアイデアはありますか？'],
+  ['.home-contact p', null, 'Tell us who it’s for and what you’d like to change. We can start with a small version you can try.', '誰に届けたいか、何を変えたいかを聞かせてください。まずは試せる小さな形から始められます。'],
+  ['.home-contact a', null, 'Contact the studio ↗', 'お問い合わせ ↗'],
   ['#portfolio-title', null, 'Products and projects', '製品と制作実績'],
   ['footer a', null, 'Back to top ↑', 'ページの先頭へ ↑'],
   ['meta[name="description"]', 'content', 'LEO & WONDER is an unconventional creative studio working across mini apps, games and AI.', 'LEO & WONDERは、ミニアプリ、ゲーム、AIに取り組むクリエイティブスタジオです。'],
@@ -133,6 +147,8 @@ function mediaLink(value) {
 function renderProducts(language) {
   const list = document.querySelector('#products');
   list.replaceChildren();
+  const home = document.querySelector("#home-projects");
+  home.replaceChildren();
   const portfolio = list.closest(".portfolio");
   portfolio.hidden = true;
   if (!Array.isArray(siteContent?.products)) return;
@@ -188,6 +204,11 @@ function renderProducts(language) {
       copy.append(link);
     }
     article.append(copy);
+    if (home.childElementCount < 3) {
+      const preview = article.cloneNode(true);
+      preview.querySelector(".product-detail-image")?.remove();
+      home.append(preview);
+    }
     list.append(article);
     portfolio.hidden = false;
   }
