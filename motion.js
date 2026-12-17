@@ -65,7 +65,8 @@ if (!reduceMotion.matches && 'IntersectionObserver' in window && studioMark) {
     if (!entries.some(entry => entry.isIntersecting)) return;
     markObserver.disconnect();
     if (!reduceMotion.matches && studioMark.paused && studioMark.currentTime === 0) {
-      studioMark.play().catch(() => { /* Native controls remain available. */ });
+      studioMark.muted = true;
+      studioMark.play().catch(() => { /* Keep the static mark if autoplay is unavailable. */ });
     }
   }, { threshold: 0.55 });
   markObserver.observe(studioMark);
